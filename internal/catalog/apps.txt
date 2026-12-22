@@ -1,0 +1,28 @@
+# Список программ, которые показывает установщик.
+# Одна строка = одна программа, поля разделены символом |.
+#
+#   id | Название | пакет | источник | лаунчер Plank | закрепление на панели
+#
+# id          — короткий уникальный идентификатор (латиница, цифры, - и _)
+# Название    — как программа называется в установщике
+# пакет       — имя пакета pacman / AUR
+# источник    — repo (официальные репозитории) или AUR
+# лаунчер     — необязательно: файл из assets/plank/launchers/ для дока Plank
+# закрепление — необязательно: .desktop-файл для закрепления на панели Cinnamon
+#
+# Пустые строки и строки, начинающиеся с #, игнорируются.
+# Порядок строк задаёт порядок в списке, в доке Plank и на панели Cinnamon.
+# После правки пересобери программу: make build (или go build -o my_app_installer .)
+
+firefox | Firefox | firefox | repo | firefox-2.dockitem | firefox.desktop
+velocitty | Velocitty | velocitty | repo | org.x.velocitty.dockitem | org.x.velocitty.desktop
+rscode | RSCode | rscode-bin | AUR | com.rokartur.rscode.dockitem
+solidcraft | SolidCraft | solidcraft-bin | AUR | io.tangencylabs.solidcraft.dockitem
+obsidian | Obsidian | obsidian | repo | obsidian.dockitem
+photocraft | PhotoCraft | photocraft-bin | AUR
+mpv | mpv | mpv | repo
+steam | Steam | steam | repo
+wordcraft | WordCraft | wordcraft-bin | AUR
+qbittorrent | qBittorrent | qbittorrent | repo
+albert | Albert | albert-bin | AUR
+plank | Plank | plank | repo

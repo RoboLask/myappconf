@@ -1,0 +1,6 @@
+/my_app_installer
+/dist/
+*.test
+*.out
+*.swp
+.DS_Store

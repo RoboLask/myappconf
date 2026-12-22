@@ -1,0 +1,15 @@
+[/]
+custom-list=['custom0', 'custom1']
+
+[custom-keybindings/custom0]
+binding=['<Super>w']
+command='firefox'
+name='firefox'
+
+[custom-keybindings/custom1]
+binding=['<Super>q']
+command='velocitty '
+name='terminal'
+
+[wm]
+close=['<Alt>F4', '<Super>c']

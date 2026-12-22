@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Plank
+Comment=Plank dock
+Exec=plank
+Icon=plank
+Terminal=false
+X-GNOME-Autostart-enabled=true
