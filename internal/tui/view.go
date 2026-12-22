@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"my_app_installer/internal/catalog"
+	"myappconf/internal/catalog"
 )
 
 func (m *Model) contentWidth() int {

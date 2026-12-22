@@ -10,8 +10,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"my_app_installer/internal/catalog"
-	"my_app_installer/internal/installer"
+	"myappconf/internal/catalog"
+	"myappconf/internal/installer"
 )
 
 type screen int
@@ -538,7 +538,7 @@ func (m *Model) openLogFile() {
 	if err != nil {
 		return
 	}
-	dir := filepath.Join(home, ".local", "state", "my_app_installer", "logs")
+	dir := filepath.Join(home, ".local", "state", "myappconf", "logs")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return
 	}

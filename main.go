@@ -1,4 +1,4 @@
-// my_app_installer installs a personal set of applications and desktop
+// myappconf installs a personal set of applications and desktop
 // configuration on Arch Linux / EndeavourOS (Cinnamon) through a TUI.
 package main
 
@@ -9,8 +9,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"my_app_installer/internal/installer"
-	"my_app_installer/internal/tui"
+	"myappconf/internal/installer"
+	"myappconf/internal/tui"
 )
 
 // version can be overridden at build time:
@@ -30,7 +30,7 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Println("my_app_installer", version)
+		fmt.Println("myappconf", version)
 		return
 	}
 	if err := installer.CheckHost(); err != nil {

@@ -66,7 +66,7 @@ func runEnableMultilib(ctx context.Context, r *Runner) error {
 		r.logf("[dry-run] включить [multilib] в %s и обновить базы пакетов", confPath)
 		return r.RunSudo(ctx, "pacman", "-Sy", "--noconfirm")
 	}
-	tmp, err := os.CreateTemp("", "my_app_installer-pacman-*.conf")
+	tmp, err := os.CreateTemp("", "myappconf-pacman-*.conf")
 	if err != nil {
 		return err
 	}

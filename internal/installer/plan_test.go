@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"my_app_installer/assets"
-	"my_app_installer/internal/catalog"
+	"myappconf/assets"
+	"myappconf/internal/catalog"
 )
 
 func allApps() map[string]bool {
@@ -130,7 +130,7 @@ func TestBuildPlanFull(t *testing.T) {
 			t.Errorf("actions missing %q:\n%s", want, actions)
 		}
 	}
-	if !strings.Contains(plan.BackupDir, filepath.Join(".local", "state", "my_app_installer", "backups")) {
+	if !strings.Contains(plan.BackupDir, filepath.Join(".local", "state", "myappconf", "backups")) {
 		t.Errorf("unexpected backup dir %q", plan.BackupDir)
 	}
 }

@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"my_app_installer/internal/catalog"
+	"myappconf/internal/catalog"
 )
 
 // EventType identifies what happened during plan execution.
@@ -314,7 +314,7 @@ func BuildPlan(sel Selection) (*Plan, error) {
 
 	// Backup goes before any configuration change.
 	if len(configSteps) > 0 {
-		backupDir := filepath.Join(home, ".local", "state", "my_app_installer", "backups", time.Now().Format("20060102-150405"))
+		backupDir := filepath.Join(home, ".local", "state", "myappconf", "backups", time.Now().Format("20060102-150405"))
 		plan.BackupDir = backupDir
 		plan.Steps = append(plan.Steps, Step{
 			Title: "Резервная копия конфигов",

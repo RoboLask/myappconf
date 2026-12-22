@@ -11,8 +11,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"my_app_installer/assets"
-	"my_app_installer/internal/catalog"
+	"myappconf/assets"
+	"myappconf/internal/catalog"
 )
 
 func readAsset(name string) ([]byte, error) {
@@ -119,7 +119,7 @@ func runEnsureYay(ctx context.Context, r *Runner) error {
 	if err := r.RunSudo(ctx, "pacman", "-S", "--needed", "--noconfirm", "git", "base-devel"); err != nil {
 		return err
 	}
-	tmp := filepath.Join(os.TempDir(), "my_app_installer-yay-bin")
+	tmp := filepath.Join(os.TempDir(), "myappconf-yay-bin")
 	if !r.DryRun {
 		_ = os.RemoveAll(tmp)
 	}

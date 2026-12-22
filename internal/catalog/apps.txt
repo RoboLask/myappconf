@@ -12,7 +12,7 @@
 #
 # Пустые строки и строки, начинающиеся с #, игнорируются.
 # Порядок строк задаёт порядок в списке, в доке Plank и на панели Cinnamon.
-# После правки пересобери программу: make build (или go build -o my_app_installer .)
+# После правки пересобери программу: make build (или go build -o myappconf .)
 
 firefox | Firefox | firefox | repo | firefox-2.dockitem | firefox.desktop
 velocitty | Velocitty | velocitty | repo | org.x.velocitty.dockitem | org.x.velocitty.desktop

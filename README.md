@@ -1,129 +1,113 @@
-# my_app_installer
+# myappconf
 
-TUI-установщик личного набора приложений и конфигов для **Arch Linux / EndeavourOS** с **Cinnamon**.
-Написан на Go (Bubble Tea + Lip Gloss), собирается в один бинарник со вшитыми конфигами.
+Небольшой TUI-установщик для Arch Linux / EndeavourOS: ставит нужные пакеты и раскладывает мои конфиги Cinnamon, Albert и Plank.
 
-## Что делает
+Собирается в один бинарник. Управление — стрелки, `Tab`, `Enter`, `Esc`.
 
-Мастер из четырёх шагов:
+## Что умеет
 
-1. **Окружение** — `Tab` отметить, `Enter` подтвердить. Сейчас доступен Cinnamon. **Можно ничего не выбирать**: нажми `Enter` без отметки — тогда установятся только выбранные приложения, а пакеты и настройки Cinnamon применяться не будут.
-2. **Приложения** — мультивыбор (все отмечены по умолчанию), `↑/↓` — перемещение, `Tab` — вкл/выкл, `Enter` — далее, `Esc` — назад.
-3. **Параметры** — тумблеры, зависящие от выбранного набора:
-   - **Конфиг Plank** — если выбран Plank: лаунчеры только выбранных приложений + тема дока `Transparent`;
-   - **Конфиг Albert** — если выбран Albert: настройки окна и `hotkey=Alt+Space`;
-   - **Автозапуск** — если выбран Albert и/или Plank: `.desktop`-файлы в `~/.config/autostart`;
-   - **Хоткеи Super+** — только если выбрано окружение Cinnamon: `Super+W → firefox`, `Super+Q → velocitty`, `Super+C` — закрыть окно.
-4. **Подтверждение** — сводка пакетов и действий, затем установка с журналом и шагами.
+- **Окружение (опционально).** На первом шаге можно выбрать Cinnamon или вообще ничего не выбирать. Если Cinnamon не выбран — ставятся только приложения, без панели/тем/хоткеев Cinnamon.
+- **Приложения.** Список с галочками, по умолчанию выбрано всё. Можно убрать лишнее.
+- **Конфиги (по ситуации).** Показываются только нужные пункты:
+  - конфиг Albert (`Alt+Space`);
+  - конфиг Plank (лаунчеры только выбранных приложений, тема `Transparent`);
+  - автозапуск Albert / Plank;
+  - хоткеи Super+ для Cinnamon (`Super+W` — Firefox, `Super+Q` — Velocitty, `Super+C` — закрыть окно).
+- **Cinnamon-настройки (только если выбран Cinnamon).** Панель сверху 40px, апплеты, тема `Adwaita-dark`, иконки `Papirus-Dark`, курсор `Adwaita`, освобождение `Alt+Space` под Albert. Обои и раскладку не трогает.
+- **Безопасность.** Перед изменением конфигов делает бэкап, пишет лог, умеет `--dry-run`. Уже установленные пакеты не переустанавливаются (`--needed`).
 
-Если выбран Cinnamon, дополнительно и всегда (без тумблера) применяются:
-
-- верхняя панель 40px с твоим набором апплетов и их настройками;
-- тема Cinnamon `cinnamon`, GTK `Adwaita-dark`, иконки `Papirus-Dark`, курсор `Adwaita`;
-- освобождение `Alt+Space` (очистка `activate-window-menu` в Cinnamon), если выбран Albert.
-
-Обои и раскладка клавиатуры не трогаются.
-
-## Запуск
+## Быстрый старт
 
 ```bash
-make build                    # собрать ./my_app_installer
-./my_app_installer            # обычная установка (sudo спросит пароль один раз при старте установки)
-./my_app_installer --dry-run  # показать шаги и команды, ничего не меняя
-./my_app_installer --version
+git clone <URL_РЕПОЗИТОРИЯ>
+cd myappconf
+
+make build
+./myappconf --dry-run   # посмотреть, что будет сделано (ничего не меняет)
+./myappconf             # реальная установка
 ```
 
-Без `make`:
+Нужны: Arch-совместимая система (`pacman`), обычный пользователь (не root), интернет для пакетов. `sudo` попросит пароль один раз в начале установки. Для `dconf` запускай из обычной графической сессии.
 
-```bash
-go build -o my_app_installer .
-go test ./...
-```
+Если `yay` не установлен — установщик поставит его сам. Для Steam при необходимости включит `[multilib]`.
 
-Требования:
+## Как добавить свою программу
 
-- Arch-совместимая система (`pacman`, `ID_LIKE=arch`), на чистой системе — интернет и включённые `core`/`extra`/`multilib`;
-- запуск **от обычного пользователя** (`yay`/`makepkg` не работают от root);
-- для `dconf`/`gsettings` нужна активная сессия D-Bus (обычный терминал внутри Cinnamon подходит);
-- для сборки: Go 1.24+; для запуска собранного бинарника Go не нужен.
+Список приложений лежит в одном файле: [`internal/catalog/apps.txt`](internal/catalog/apps.txt).
 
-`yay` ставится автоматически, если его нет: из репозитория (EndeavourOS) или сборкой `yay-bin` из AUR (`git` + `base-devel` + `makepkg`). Для Steam при необходимости включается `[multilib]` в `/etc/pacman.conf`.
+Формат строки:
 
-## Как добавить или убрать программу
-
-Список приложений — обычный текстовый файл [`internal/catalog/apps.txt`](internal/catalog/apps.txt). Код менять не нужно.
-
-Формат строки (поля разделены `|`):
-
-```
+```text
 id | Название | пакет | источник | лаунчер Plank | закрепление на панели
 ```
 
-- `id` — короткий уникальный идентификатор (латиница, цифры, `-`, `_`);
-- `Название` — как программа называется в установщике;
-- `пакет` — имя пакета pacman или AUR;
-- `источник` — `repo` (официальные репозитории) или `AUR`;
-- `лаунчер Plank` — необязательно: имя файла из `assets/plank/launchers/` (сам `.dockitem` тоже нужно туда положить);
-- `закрепление на панели` — необязательно: `.desktop`-файл для закрепления на панели Cinnamon.
+| Поле | Обязательно | Пример | Что значит |
+|---|---:|---|---|
+| `id` | да | `telegram` | короткий ID (латиница/цифры/`-`/`_`) |
+| Название | да | `Telegram` | как видно в меню установщика |
+| пакет | да | `telegram-desktop` | пакет pacman/AUR |
+| источник | да | `repo` или `AUR` | откуда ставить |
+| лаунчер Plank | нет | `telegram.dockitem` | файл из `assets/plank/launchers/` |
+| закрепление на панели | нет | `telegram.desktop` | `.desktop` для панели Cinnamon |
 
 Примеры:
 
-```
-# новая программа из репозитория
+```text
+# обычная программа из репозитория
 telegram | Telegram | telegram-desktop | repo
 
-# новая программа из AUR
+# программа из AUR
 mytool | My Tool | mytool-bin | AUR
 
-# с лаунчером Plank и закреплением на панели Cinnamon
+# с иконкой в Plank и закреплением на панели Cinnamon
 firefox | Firefox | firefox | repo | firefox-2.dockitem | firefox.desktop
 ```
 
-Пустые строки и строки, начинающиеся с `#`, игнорируются. Порядок строк задаёт порядок в списке установщика, в доке Plank и на панели Cinnamon. Чтобы убрать программу — удали или закомментируй строку. После правки пересобери: `make build`. Ошибки в файле (опечатка в источнике, дубликат id или пакета, нехватка полей) сразу видны в `go test ./...`, а при запуске программа сообщит о них и не стартует.
+Чтобы убрать программу — удали строку или закомментируй её через `#`.
+Порядок строк = порядок в установщике, в Plank и на панели.
 
-Сейчас в списке по умолчанию: Firefox, Velocitty, RSCode, SolidCraft, Obsidian, PhotoCraft, mpv, Steam, WordCraft, qBittorrent, Albert, Plank.
-
-Базовый набор Cinnamon (ставится только при выбранном Cinnamon): `cinnamon`, `cinnamon-control-center`, `cinnamon-screensaver`, `cinnamon-session`, `cinnamon-settings-daemon`, `cinnamon-translations`, `nemo`, `dconf`, `gnome-themes-extra`, `papirus-icon-theme`.
-
-## Что где лежит
-
-- `internal/catalog/apps.txt` — список приложений (одна строка = одна программа).
-- `internal/catalog/` — разбор списка, окружения и базовые пакеты Cinnamon.
-- `assets/` — снимок конфигов, вшивается в бинарник через `go:embed`:
-  - `cinnamon/panel.dconf` — выбранные ключи панели/темы (`/org/cinnamon/`);
-  - `cinnamon/keybindings-super.dconf` — пользовательские `Super+`-хоткеи;
-  - `cinnamon/spices/` — настройки апплетов панели; в `grouped-window-list` список закреплённых приложений фильтруется по выбранным приложениям;
-  - `albert/config`, `plank/launchers/*.dockitem`, `autostart/*.desktop`.
-- `internal/installer` — построение плана, выполнение шагов, бэкап, правка `pacman.conf`, dconf, работа с `yay`.
-- `internal/tui` — модель и экраны Bubble Tea.
-- `Makefile` — `build`, `run`, `dry-run`, `test`, `vet`, `fmt`, `check`, `clean`.
-
-## Бэкап, журнал, откат
-
-- Резервная копия перед изменениями: `~/.local/state/my_app_installer/backups/<YYYYMMDD-HHMMSS>/`
-  - файлы лежат с путями относительно `$HOME` (например, `.config/albert/config`);
-  - дампы dconf: `cinnamon.dconf` (`/org/cinnamon/`) и `plank.dconf` (`/net/launchpad/plank/`);
-  - копируется только то, что будет изменено; если меняются только пакеты, бэкап не создаётся.
-- Журнал установки: `~/.local/state/my_app_installer/logs/install-<YYYYMMDD-HHMMSS>.log`.
-
-Ручной откат (для выбранного Cinnamon):
+После правки пересобери:
 
 ```bash
-cp -a ~/.local/state/my_app_installer/backups/<timestamp>/.config/. ~/.config/
-dconf load /org/cinnamon/ < ~/.local/state/my_app_installer/backups/<timestamp>/cinnamon.dconf
-dconf load /net/launchpad/plank/ < ~/.local/state/my_app_installer/backups/<timestamp>/plank.dconf
+make build
 ```
 
-После применения панели, апплетов и дока нужно перезайти в сеанс Cinnamon (выйти и войти).
-
-## Проверка
+## Команды
 
 ```bash
-make check   # gofmt + go vet + go test
+make build    # собрать ./myappconf
+make dry-run  # собрать и запустить в dry-run
+make run      # собрать и запустить
+make check    # gofmt + vet + test
+make clean    # удалить бинарник
 ```
 
-Тесты покрывают разбор `apps.txt`, план установки с окружением и без него, фильтрацию приложений и лаунчеров Plank, патч `pinned-apps`, включение `multilib`, бэкап, dry-run, обработку ошибок/отмены и логику TUI.
+## Где что лежит
+
+```text
+internal/catalog/apps.txt   список приложений (главный файл для правок)
+internal/catalog/           разбор списка и описание окружений/пакетов
+internal/installer/         план установки, бэкап, pacman/yay, dconf, конфиги
+internal/tui/               интерфейс (Bubble Tea)
+assets/                     встроенные конфиги (Cinnamon/Albert/Plank/autostart)
+```
+
+## Бэкапы и логи
+
+- Бэкап: `~/.local/state/myappconf/backups/<дата-время>/` (только то, что реально меняется).
+- Лог: `~/.local/state/myappconf/logs/install-<дата-время>.log`.
+- Бэкап создаётся только когда есть изменения конфигов. Для установки одних пакетов бэкап не нужен.
+
+Ручной откат конфигов Cinnamon/Plank:
+
+```bash
+cp -a ~/.local/state/myappconf/backups/<timestamp>/.config/. ~/.config/
+dconf load /org/cinnamon/ < ~/.local/state/myappconf/backups/<timestamp>/cinnamon.dconf
+dconf load /net/launchpad/plank/ < ~/.local/state/myappconf/backups/<timestamp>/plank.dconf
+```
+
+После применения панели/апплетов/дока нужно выйти из сеанса Cinnamon и зайти снова.
 
 ## Лицензия
 
-MIT — см. [LICENSE](LICENSE).
+[MIT](LICENSE)

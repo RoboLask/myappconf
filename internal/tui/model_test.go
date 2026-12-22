@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"my_app_installer/internal/catalog"
-	"my_app_installer/internal/installer"
+	"myappconf/internal/catalog"
+	"myappconf/internal/installer"
 )
 
 func press(m *Model, k tea.KeyType) {

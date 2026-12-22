@@ -1,4 +1,4 @@
-BINARY := my_app_installer
+BINARY := myappconf
 VERSION ?= 0.1.0
 
 .PHONY: build run dry-run test vet fmt check clean
