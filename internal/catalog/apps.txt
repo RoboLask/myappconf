@@ -26,3 +26,5 @@ wordcraft | WordCraft | wordcraft-bin | AUR
 qbittorrent | qBittorrent | qbittorrent | repo
 albert | Albert | albert-bin | AUR
 plank | Plank | plank | repo
+opencode | Opencode | opencode | repo
+audacious | Audacious | audacious | repo
